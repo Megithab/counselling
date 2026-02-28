@@ -1,0 +1,20 @@
+<!doctype html>
+<title>Swenetix Counselling Directory</title>
+<h1>Ethiopian Mental-Health Professionals</h1>
+<p><a href="{% url 'counselling:list' %}">Browse all counsellors</a></p>
+{% load static %}
+<!-- Django template tag to load static files -->
+<!doctype html>
+<html>
+  <head>
+    <title>Home</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{% static 'counselling/style.css' %}"
+    />
+  </head>
+  <body>
+    <h1>Welcome to the Counselling App</h1>
+  </body>
+</html>

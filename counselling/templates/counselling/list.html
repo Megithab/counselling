@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<title>Dataset Extract – Swenetix</title>
+<h1>Copy-friendly tables</h1>
+
+<h2>Region table</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Code</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in regions %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.code }}</td>
+      <td>{{ r.name }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>City table</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Region</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in cities %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.region.code }}</td>
+      <td>{{ c.name }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Speciality table</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in specialities %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.description|default:"—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Counsellor table</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>City</th>
+      <th>Degree</th>
+      <th>Rate/h</th>
+      <th>Available?</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in counsellors %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.first_name }} {{ c.last_name }}</td>
+      <td>{{ c.email }}</td>
+      <td>{{ c.city|default:"—" }}</td>
+      <td>{{ c.degree }}</td>
+      <td>${{ c.hourly_rate }}</td>
+      <td>{{ c.is_available|yesno:"Yes,No" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>AvailabilitySlot table</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Counsellor</th>
+      <th>Day</th>
+      <th>Start</th>
+      <th>End</th>
+      <th>Booked?</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in slots %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.counsellor }}</td>
+      <td>{{ s.get_day_display }}</td>
+      <td>{{ s.start_time|time:"H:i" }}</td>
+      <td>{{ s.end_time|time:"H:i" }}</td>
+      <td>{{ s.is_booked|yesno:"Yes,No" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><a href="{% url 'counselling:home' %}">Back home</a></p>
+<h2>Ethiopia Health Facility Registry – Counselling Services</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Region</th>
+      <th>Phone</th>
+      <th>Staff</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for f in facilities %}
+    <tr>
+      <td>{{ f.facility_name }}</td>
+      <td>{{ f.region }}</td>
+      <td>{{ f.phone|default:"—" }}</td>
+      <td>{{ f.staff_count }}</td>
+      <td>{{ f.operational|yesno:"Open,Closed" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</html>
